@@ -29,9 +29,3 @@ For collaboration or inquiries, please reach out to:
 **Founder:** Ethan Cornwill
 **Email:** [ethan@axionventures.com.au](mailto://ethan@axion.ventures.com.au)
 **Website:** [axionventures.com.au](https://axionventures.com.au)
-
----
-
-I can also **create a more concise “quick-read” version** for GitHub that’s optimized for visitors skimming the page, with badges, project highlights, and links to venture repositories.
-
-Do you want me to do that?
