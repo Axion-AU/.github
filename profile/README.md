@@ -1,31 +1,59 @@
-# Axion Ventures
+<p align="center">
+  <img src="https://axionventures.com.au/images/axion-banner.png" alt="Axion Ventures" width="600" />
+</p>
 
-**Building Scalable, Ethical, and Technically Sophisticated Startups**
+<p align="center">
+  <strong>Every venture starts with something broken.</strong>
+</p>
 
-Axion Ventures is a venture studio focused on consolidating intellectual property, incubating high-impact projects, and providing the infrastructure, technology, and strategic guidance to bring them to market. Our goal is to create ventures that are not only technically elegant but also ethically aligned and commercially viable.
+<p align="center">
+  A solo-founder venture studio building data-driven products where AI does the actual processing.<br/>
+  <a href="https://axionventures.com.au">axionventures.com.au</a>
+</p>
 
-## Our Mission
+<p align="center">
+  <img src="https://img.shields.io/badge/founder-Ethan_Cornwill-2563EB?style=flat-square" />
+  <img src="https://img.shields.io/badge/location-Melbourne,_AU-2563EB?style=flat-square" />
+  <img src="https://img.shields.io/badge/status-active-2563EB?style=flat-square" />
+</p>
 
-To empower founders and collaborators to transform ideas into scalable, sustainable ventures by providing a structured, AI-native studio environment.
+---
 
-## Current Focus
+## What Axion Is
 
-* **SPARC** – Our proprietary AI-native development engine, designed to accelerate software creation and amplify team output.
-* **Nexus** – A financial wellness platform built for couples, designed to simplify financial management and promote financial clarity.
+A workshop, not a showroom. Axion consolidates IP, methodology, and design patterns across ventures. One person building products where the AI does the processing and the founder does the thinking.
 
-## How We Work
+Not a fund. Not an accelerator. Not a consultancy.
 
-* **Venture Studio Model:** Axion centralizes IP and early-stage development, enabling projects to spin off as independent ventures while maintaining strategic continuity.
-* **Collaborative Teams:** Contributors initially join Axion and can be assigned to project-specific teams, allowing for flexible resource allocation and equity participation in spin-offs.
-* **AI-First Development:** We integrate advanced AI tools, workflows, and automation to maximize productivity and precision.
+## Ventures
 
-## Collaboration
+| Project | What it does | Status |
+|---------|-------------|--------|
+| [SPARC](https://github.com/axion-au/sparc) | Multi-agent AI development framework | Active |
+| [TIE](https://github.com/axion-au/tie) | Melbourne public transport inequality scoring tool | Active |
+| [Zetto](https://github.com/axion-au/zetto) | Voice-first Japanese language acquisition app | In development |
+| [PoliCRM](https://github.com/axion-au/policrm) | AEC enrollment verification and member CRM | Active |
+| [Voyage](https://github.com/axion-au/voyage) | Document-first AI travel planner | In development |
+| [FORGE](https://github.com/axion-au/forge) | Scaffolding tool for Axion project setup | In development |
+| Nexus | Financial wellness platform for couples | Planned |
 
-We are always interested in connecting with talented individuals, advisors, and future partners. While Axion projects are currently pre-revenue, we provide opportunities to join early-stage ventures with a clear path to equity and leadership roles.
+MunchRun (2023) — zero-commission food delivery platform. Documented as an Axion case study.
+
+## How it works
+
+Every Axion venture is built on SPARC, the studio's multi-agent development framework. SPARC orchestrates the full software lifecycle: specification, architecture, test-driven coding, security review, and release. It's the methodology that keeps one person shipping at team pace.
+
+Ventures share structural DNA — IP architecture, design system conventions, tooling — but stand alone as independent products with their own brands, audiences, and codebases.
 
 ## Contact
 
-For collaboration or inquiries, please reach out to:
-**Founder:** Ethan Cornwill
-**Email:** [ethan@axionventures.com.au](mailto://ethan@axion.ventures.com.au)
-**Website:** [axionventures.com.au](https://axionventures.com.au)
+**Ethan Cornwill** — Founder  
+[ethan@axionventures.com.au](mailto:ethan@axionventures.com.au)
+
+---
+
+<p align="center">
+  <a href="https://axionventures.com.au">
+    <img src="https://axionventures.com.au/images/axion-logo.png" alt="Axion Ventures" height="32" />
+  </a>
+</p>
