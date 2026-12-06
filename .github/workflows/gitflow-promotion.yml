@@ -59,7 +59,7 @@ jobs:
           # Pull requests opened before this cut-over are legacy work and are
           # grandfathered. They still require a PR, passing checks and resolved
           # conversations. created_at cannot be changed by a contributor.
-          CUTOFF="2026-12-08T00:00:00Z"
+          CUTOFF="2026-12-06T10:00:00Z"
           legacy=false
           if [[ "$CREATED" < "$CUTOFF" ]]; then legacy=true; fi
 
