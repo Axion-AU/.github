@@ -1,0 +1,109 @@
+name: Axion Git Flow Promotion Check
+
+# Reusable, centrally owned validation. Callers must pin this workflow by commit SHA.
+# The pinned caller in each repository is the only source of inputs; this workflow
+# re-reads the pull request from the GitHub API so passed branch names cannot be faked.
+
+on:
+  workflow_call:
+    inputs:
+      pr_number:
+        description: Pull request number from the caller's pull_request event.
+        required: true
+        type: string
+      repository:
+        description: Full owner/repository name from the caller's event.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  validate:
+    name: Git Flow Promotion
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out pull request head
+        uses: actions/checkout@v4
+
+      - name: Resolve authoritative pull request state
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          REPOSITORY: ${{ inputs.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${REPOSITORY}/pulls/${PR_NUMBER}" > /tmp/pr.json
+          base="$(jq -r '.base.ref' /tmp/pr.json)"
+          head="$(jq -r '.head.ref' /tmp/pr.json)"
+          created="$(jq -r '.created_at' /tmp/pr.json)"
+          state="$(jq -r '.state' /tmp/pr.json)"
+          if [[ "$state" != "open" ]]; then
+            echo "::error::Pull request is $state, not open."
+            exit 1
+          fi
+          printf 'base=%s\nhead=%s\ncreated=%s\n' "$base" "$head" "$created" >> "$GITHUB_OUTPUT"
+          echo "Authoritative PR: $head -> $base (opened $created)"
+
+      - name: Validate promotion path
+        env:
+          BASE: ${{ steps.pr.outputs.base }}
+          HEAD_REF: ${{ steps.pr.outputs.head }}
+          CREATED: ${{ steps.pr.outputs.created }}
+        run: |
+          set -uo pipefail
+          # Pull requests opened before this cut-over are legacy work and are
+          # grandfathered. They still require a PR, passing checks and resolved
+          # conversations. created_at cannot be changed by a contributor.
+          CUTOFF="2026-12-08T00:00:00Z"
+          legacy=false
+          if [[ "$CREATED" < "$CUTOFF" ]]; then legacy=true; fi
+
+          allowed=false
+          case "$BASE" in
+            main|master)
+              # Production receives only release or documented hotfix promotions.
+              [[ "$HEAD_REF" == release/* || "$HEAD_REF" == hotfix/* ]] && allowed=true
+              ;;
+            develop)
+              # Integration receives feature/fix work, release reconciliation,
+              # hotfix reintegration and documented reconciliation branches.
+              [[ "$HEAD_REF" == feature/* || "$HEAD_REF" == fix/* || \
+                 "$HEAD_REF" == release/* || "$HEAD_REF" == hotfix/* || \
+                 "$HEAD_REF" == integration/* ]] && allowed=true
+              ;;
+            release/*)
+              # Release preparation: integration drops, scoped fixes and hotfixes.
+              [[ "$HEAD_REF" == develop || "$HEAD_REF" == feature/* || \
+                 "$HEAD_REF" == fix/* || "$HEAD_REF" == hotfix/* ]] && allowed=true
+              ;;
+          esac
+
+          if [[ "$allowed" != true ]]; then
+            if [[ "$legacy" == true ]]; then
+              echo "::warning::Legacy pre-enforcement pull request $HEAD_REF -> $BASE accepted."
+              exit 0
+            fi
+            echo "::error::Unauthorised promotion: '$HEAD_REF' -> '$BASE'."
+            echo "Permitted: feature/*|fix/* -> develop; develop -> release/*;"
+            echo "release/* -> main|develop; hotfix/* -> main|develop;"
+            echo "integration/* -> develop (documented reconciliation)."
+            exit 1
+          fi
+          echo "Promotion permitted: $HEAD_REF -> $BASE"
+
+      - name: Run applicable repository CI
+        run: |
+          set -euo pipefail
+          if [[ -f package.json && -f package-lock.json ]] && grep -q '"test"' package.json; then
+            echo "Node project with lockfile detected; running repository CI."
+            npm ci
+            if grep -q '"build"' package.json; then npm run build; fi
+            npm test
+          else
+            echo "No applicable Node CI contract in this repository; governance check only."
+          fi
