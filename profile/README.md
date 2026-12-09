@@ -28,7 +28,7 @@
 
 | Project | What it does | Link |
 |---|---|---|
-| **SlopCheck** | Browser-local and full-tree software quality assessment engine | [slopcheck.axionventures.com.au](https://slopcheck.axionventures.com.au) |
+| **SlopCheck** | Browser-local and full-tree software quality assessment engine | [slopcheck.axionventures.com.au](https://slopcheck.axionventures.com.au) · [Methodology and limits](https://slopcheck.axionventures.com.au/methodology/?utm_source=github&utm_medium=referral&utm_campaign=slopcheck-github-profile&utm_content=org-profile-methodology) |
 | **SlopCheck Action** | GitHub Action for automated pull-request software checks | [Axion-AU/slopcheck-action](https://github.com/Axion-AU/slopcheck-action) |
 | **Axion Website** | Public website, self-service intake and technical writing | [axionventures.com.au](https://axionventures.com.au) |
 | **Transport Inequality Engine (TIE)** | Live public transport accessibility scoring across Melbourne GTFS | [axionventures.com.au/ventures/tie](https://axionventures.com.au/ventures/tie) |
