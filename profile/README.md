@@ -21,7 +21,7 @@
 ## What Axion Does
 
 - **[On-call Forward Deployed Engineering](https://axionventures.com.au/services)** — A technical partner that learns your organisation, helps decide what should be built, rescues fragile or AI-built systems, and ships production software your team owns outright.
-- **[Fixed-Fee Technical Assessments](https://axionventures.com.au/assess)** — Independent codebase and architecture reviews from Melbourne (A$490 Second Opinion in 3 working days; A$9,900 Platform Discovery in 2 weeks).
+- **[Fixed-fee technical assessments](https://axionventures.com.au/assess)**. Get an independent review of software quotes, a second opinion on an engineering decision, or a fuller platform discovery. See the assessment page for current pricing and scope.
 - **[SlopCheck](https://slopcheck.axionventures.com.au)** — Free in-browser software assessment for public GitHub repositories and local private ZIP archives across engineering quality, interface design, copywriting and product simplicity, plus an optional A$79 AUD full-tree automated report.
 
 ## Public Repositories & Products
